@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KoffieM – Premium koffiebar en roastery in Eindhoven. Specialiteitenkoffie, versgebakken pastries en een warme sfeer in het hart van de stad.">
+<title>KoffieM – Specialiteitenkoffie · Eindhoven</title>
+
+<!-- Google Fonts (optioneel; fallbacks aanwezig) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "KoffieM",
+  "description": "Premium koffiebar en roastery in Eindhoven met specialiteitenkoffie, versgebakken pastries en lichte lunch.",
+  "url": "https://www.koffiemeindhoven.nl",
+  "telephone": "+31-XX-XXX-XXXX",
+  "email": "info@koffiemeindhoven.nl",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "TODO: straatnaam en nummer",
+    "addressLocality": "Eindhoven",
+    "postalCode": "TODO: postcode",
+    "addressCountry": "NL"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 51.4432927,
+    "longitude": 5.4092795
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday","Sunday"],
+      "opens": "09:00",
+      "closes": "17:00"
+    }
+  ],
+  "servesCuisine": ["Koffie","Pastries","Lichte lunch"],
+  "priceRange": "€€"
+}
+</script>
+
+<style>
+/* ══════════════════════════════════════════
+   DESIGN TOKENS & VARIABLES
+══════════════════════════════════════════ */
+:root {
+  --c-bg:        #F5F0EA;
+  --c-bg-alt:    #EDE6DC;
+  --c-surface:   #FDFAF6;
+  --c-espresso:  #2A1A0E;
+  --c-brown:     #6B3F2A;
+  --c-gold:      #B8892A;
+  --c-gold-light:#D4AA60;
+  --c-muted:     #8A7060;
+  --c-border:    #D8CCBF;
+  --c-text:      #2A1A0E;
+  --c-text-soft: #6B5A4E;
+
+  --ff-serif: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --ff-sans:  'Jost', 'Gill Sans', 'Optima', Helvetica, sans-serif;
+
+  --fs-hero:  clamp(3.2rem, 8vw, 7.5rem);
+  --fs-h1:    clamp(2.4rem, 5vw, 4.5rem);
+  --fs-h2:    clamp(1.8rem, 3vw, 2.8rem);
+  --fs-h3:    clamp(1.3rem, 2vw, 1.8rem);
+  --fs-h4:    1.1rem;
+  --fs-body:  1rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.75rem;
+
+  --lh-tight:  1.15;
+  --lh-normal: 1.6;
+  --lh-loose:  1.8;
+
+  --sp-xs:  4px;
+  --sp-sm:  8px;
+  --sp-md:  16px;
+  --sp-lg:  24px;
+  --sp-xl:  40px;
+  --sp-2xl: 64px;
+  --sp-3xl: 96px;
+  --sp-4xl: 128px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(42,26,14,.07);
+  --shadow-md: 0 8px 32px rgba(42,26,14,.10);
+  --shadow-lg: 0 24px 64px rgba(42,26,14,.14);
+
+  --transition: 0.38s cubic-bezier(0.23,1,0.32,1);
+  --header-h: 72px;
+}
+
+[data-theme="dark"] {
+  --c-bg:        #1A100A;
+  --c-bg-alt:    #231510;
+  --c-surface:   #2A1A0E;
+  --c-espresso:  #F5F0EA;
+  --c-brown:     #D4AA60;
+  --c-gold:      #C9973A;
+  --c-gold-light:#E0C070;
+  --c-muted:     #A0897A;
+  --c-border:    #3D2518;
+  --c-text:      #F0E8DF;
+  --c-text-soft: #B09080;
+}
+
+/* ══════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--ff-sans);
+  font-weight: 300;
+  line-height: var(--lh-loose);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul, ol { list-style: none; }
+
+:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ══════════════════════════════════════════
+   TYPOGRAPHY
+══════════════════════════════════════════ */
+h1, h2, h3, h4 {
+  font-family: var(--ff-serif);
+  font-weight: 400;
+  line-height: var(--lh-tight);
+  color: var(--c-espresso);
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); font-family: var(--ff-sans); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+
+p { font-size: var(--fs-body); line-height: var(--lh-loose); color: var(--c-text-soft); }
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--ff-sans);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: var(--sp-md);
+}
+
+.italic { font-style: italic; }
+
+/* ══════════════════════════════════════════
+   LAYOUT HELPERS
+══════════════════════════════════════════ */
+.container {
+  width: min(1200px, 100% - 2 * var(--sp-xl));
+  margin-inline: auto;
+}
+
+.container--narrow {
+  width: min(760px, 100% - 2 * var(--sp-xl));
+  margin-inline: auto;
+}
+
+section {
+  padding-block: var(--sp-4xl);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--sp-3xl);
+}
+
+.section-header p {
+  max-width: 520px;
+  margin-inline: auto;
+  margin-top: var(--sp-md);
+}
+
+.divider {
+  width: 48px;
+  height: 1px;
+  background: var(--c-gold);
+  margin: var(--sp-lg) auto;
+  opacity: 0.6;
+}
+
+/* ══════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  padding: 14px 32px;
+  font-family: var(--ff-sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+  transition: var(--transition);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: rgba(255,255,255,.12);
+}
+
+.btn:hover::before { opacity: 1; }
+.btn:active { transform: scale(0.97); }
+
+.btn--primary {
+  background: var(--c-espresso);
+  color: var(--c-bg);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--primary:hover {
+  background: var(--c-brown);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--c-espresso);
+  border: 1.5px solid var(--c-espresso);
+}
+
+.btn--outline:hover {
+  background: var(--c-espresso);
+  color: var(--c-bg);
+  transform: translateY(-2px);
+}
+
+.btn--gold {
+  background: var(--c-gold);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(184,137,42,.3);
+}
+
+.btn--gold:hover {
+  background: var(--c-gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(184,137,42,.4);
+}
+
+.btn--ghost {
+  background: rgba(245,240,234,.12);
+  color: var(--c-bg);
+  border: 1.5px solid rgba(245,240,234,.35);
+  backdrop-filter: blur(6px);
+}
+
+.btn--ghost:hover {
+  background: rgba(245,240,234,.22);
+  border-color: rgba(245,240,234,.6);
+  transform: translateY(-2px);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-md);
+  align-items: center;
+}
+
+/* ══════════════════════════════════════════
+   HEADER / NAV
+══════════════════════════════════════════ */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.header.scrolled {
+  background: rgba(253,250,246,.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 1px 0 var(--c-border), var(--shadow-sm);
+}
+
+[data-theme="dark"] .header.scrolled {
+  background: rgba(26,16,10,.88);
+}
+
+.header__inner {
+  width: min(1200px, 100% - 2 * var(--sp-xl));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-xl);
+}
+
+.logo {
+  font-family: var(--ff-serif);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--c-bg);
+  letter-spacing: 0.04em;
+  transition: color 0.3s;
+}
+
+.logo span {
+  color: var(--c-gold-light);
+}
+
+.header.scrolled .logo { color: var(--c-espresso); }
+[data-theme="dark"] .header.scrolled .logo { color: var(--c-text); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xl);
+}
+
+.nav__link {
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245,240,234,.8);
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--c-gold);
+  transition: width 0.3s;
+}
+
+.nav__link:hover::after,
+.nav__link:focus-visible::after { width: 100%; }
+.nav__link:hover { color: rgba(245,240,234,1); }
+
+.header.scrolled .nav__link { color: var(--c-text-soft); }
+.header.scrolled .nav__link:hover { color: var(--c-espresso); }
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+}
+
+/* Theme toggle */
+.theme-toggle {
+  width: 44px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: rgba(245,240,234,.2);
+  border: 1px solid rgba(245,240,234,.3);
+  position: relative;
+  transition: var(--transition);
+  flex-shrink: 0;
+  aria-label: "Donker thema toggle";
+}
+
+.header.scrolled .theme-toggle {
+  background: var(--c-bg-alt);
+  border-color: var(--c-border);
+}
+
+.theme-toggle__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;
+}
+
+[data-theme="dark"] .theme-toggle__knob {
+  transform: translateX(20px);
+  background: var(--c-gold);
+}
+
+/* Mobile menu */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  color: var(--c-bg);
+}
+
+.header.scrolled .nav-toggle { color: var(--c-espresso); }
+[data-theme="dark"] .header.scrolled .nav-toggle { color: var(--c-text); }
+
+.nav-toggle__line {
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  transition: var(--transition);
+  transform-origin: center;
+}
+
+.nav-toggle.open .nav-toggle__line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-toggle.open .nav-toggle__line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-toggle.open .nav-toggle__line:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-nav {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
+  padding: var(--sp-xl);
+  transform: translateY(-120%);
+  transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+  z-index: 99;
+  box-shadow: var(--shadow-lg);
+}
+
+.mobile-nav.open { transform: translateY(0); }
+
+.mobile-nav__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-lg);
+  margin-bottom: var(--sp-xl);
+}
+
+.mobile-nav__link {
+  font-family: var(--ff-serif);
+  font-size: 1.5rem;
+  color: var(--c-espresso);
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+}
+
+.mobile-nav__link::before {
+  content: '—';
+  font-family: var(--ff-sans);
+  font-size: 0.8rem;
+  color: var(--c-gold);
+}
+
+.mobile-nav__link:hover { color: var(--c-gold); }
+
+@media (max-width: 900px) {
+  .nav { display: none; }
+  .nav-toggle { display: flex; }
+  .header__inner .btn { display: none; }
+}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding-top: var(--header-h);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(107,63,42,.45) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(184,137,42,.2) 0%, transparent 50%),
+    linear-gradient(160deg, #1A100A 0%, #2A1A0E 35%, #3D2518 65%, #1A100A 100%);
+  z-index: 0;
+}
+
+.hero__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  pointer-events: none;
+}
+
+/* Decorative circles */
+.hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero__orb--1 {
+  width: 500px;
+  height: 500px;
+  border: 1px solid rgba(184,137,42,.12);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.hero__orb--2 {
+  width: 750px;
+  height: 750px;
+  border: 1px solid rgba(184,137,42,.06);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.hero__orb--3 {
+  width: 1000px;
+  height: 1000px;
+  border: 1px solid rgba(184,137,42,.03);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  padding-inline: var(--sp-xl);
+}
+
+.hero__pretitle {
+  font-family: var(--ff-sans);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--c-gold-light);
+  display: block;
+  margin-bottom: var(--sp-lg);
+  opacity: 0;
+  animation: fadeUp 1s 0.3s forwards;
+}
+
+.hero__title {
+  font-size: var(--fs-hero);
+  font-weight: 300;
+  color: var(--c-bg);
+  line-height: 1.05;
+  margin-bottom: var(--sp-lg);
+  opacity: 0;
+  animation: fadeUp 1s 0.5s forwards;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--c-gold-light);
+}
+
+.hero__subtitle {
+  font-family: var(--ff-sans);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-weight: 300;
+  color: rgba(245,240,234,.65);
+  letter-spacing: 0.06em;
+  margin-bottom: var(--sp-2xl);
+  opacity: 0;
+  animation: fadeUp 1s 0.7s forwards;
+}
+
+.hero__ctas {
+  opacity: 0;
+  animation: fadeUp 1s 0.9s forwards;
+}
+
+.hero__scroll {
+  position: absolute;
+  bottom: var(--sp-xl);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-sm);
+  opacity: 0;
+  animation: fadeIn 1s 1.4s forwards;
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, rgba(184,137,42,.6));
+  animation: scrollPulse 2s 1.6s ease-in-out infinite;
+}
+
+.hero__scroll-text {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,240,234,.4);
+  writing-mode: vertical-lr;
+  margin-top: var(--sp-sm);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { scaleY: 1; opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ══════════════════════════════════════════
+   OVER KOFFIEM
+══════════════════════════════════════════ */
+.over {
+  background: var(--c-surface);
+}
+
+.over__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3xl);
+  align-items: center;
+}
+
+.over__visual {
+  position: relative;
+  height: 520px;
+}
+
+.over__img {
+  position: absolute;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.over__img--main {
+  top: 0;
+  left: 0;
+  right: 80px;
+  bottom: 80px;
+  background: linear-gradient(145deg, #3D2518 0%, #6B3F2A 40%, #8B5E3C 100%);
+}
+
+.over__img--accent {
+  bottom: 0;
+  right: 0;
+  width: 220px;
+  height: 220px;
+  background: linear-gradient(145deg, #B8892A 0%, #D4AA60 100%);
+  box-shadow: var(--shadow-lg);
+}
+
+.over__img--main::after,
+.over__img--accent::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E") repeat;
+  background-size: 120px;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+}
+
+.over__img--main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 40%, rgba(184,137,42,.25) 0%, transparent 65%);
+}
+
+.over__img-label {
+  position: absolute;
+  bottom: var(--sp-xl);
+  right: var(--sp-xl);
+  writing-mode: vertical-rl;
+  font-size: var(--fs-micro);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,240,234,.6);
+  z-index: 1;
+}
+
+.over__img--accent .over__img-label { display: none; }
+
+/* Coffee beans decoration inside accent */
+.over__img--accent .bean-decor {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bean-decor svg { width: 80px; height: 80px; opacity: 0.35; }
+
+.over__body h2 { margin-bottom: var(--sp-lg); }
+.over__body p + p { margin-top: var(--sp-lg); }
+.over__body .btn-group { margin-top: var(--sp-xl); }
+
+.over__stats {
+  display: flex;
+  gap: var(--sp-xl);
+  margin-top: var(--sp-2xl);
+  padding-top: var(--sp-xl);
+  border-top: 1px solid var(--c-border);
+}
+
+.stat__number {
+  font-family: var(--ff-serif);
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--c-gold);
+  line-height: 1;
+}
+
+.stat__label {
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+  .over__grid { grid-template-columns: 1fr; }
+  .over__visual { height: 300px; order: -1; }
+  .over__img--main { right: 40px; bottom: 40px; }
+  .over__img--accent { width: 150px; height: 150px; }
+  .over__stats { flex-wrap: wrap; }
+}
+
+/* ══════════════════════════════════════════
+   HOOGTEPUNTEN (USPs)
+══════════════════════════════════════════ */
+.usps {
+  background: var(--c-bg);
+}
+
+.usp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-lg);
+}
+
+.usp-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-2xl) var(--sp-xl);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.usp-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c-gold), var(--c-gold-light), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+
+.usp-card:hover {
+  border-color: var(--c-gold);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.usp-card:hover::before { transform: scaleX(1); }
+
+.usp-card__icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--sp-lg);
+  color: var(--c-gold);
+}
+
+.usp-card__icon svg { width: 100%; height: 100%; }
+
+.usp-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: var(--sp-md);
+}
+
+@media (max-width: 900px) { .usp-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 580px) { .usp-grid { grid-template-columns: 1fr; } }
+
+/* ══════════════════════════════════════════
+   MENU / AANBOD
+══════════════════════════════════════════ */
+.menu {
+  background: var(--c-bg-alt);
+  position: relative;
+  overflow: hidden;
+}
+
+.menu::before {
+  content: 'MENU';
+  position: absolute;
+  right: -2%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--ff-serif);
+  font-size: clamp(6rem, 12vw, 14rem);
+  font-weight: 300;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(184,137,42,.08);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+.menu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-sm);
+  justify-content: center;
+  margin-bottom: var(--sp-3xl);
+}
+
+.menu-tab {
+  padding: 8px 20px;
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--c-border);
+  color: var(--c-text-soft);
+  background: transparent;
+  transition: var(--transition);
+}
+
+.menu-tab.active,
+.menu-tab:hover {
+  background: var(--c-espresso);
+  color: var(--c-bg);
+  border-color: var(--c-espresso);
+}
+
+.menu-panel { display: none; }
+.menu-panel.active { display: block; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--sp-md);
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--sp-lg);
+  background: var(--c-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--c-border);
+  gap: var(--sp-md);
+  transition: var(--transition);
+}
+
+.menu-item:hover {
+  border-color: var(--c-gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.menu-item__name {
+  font-family: var(--ff-serif);
+  font-size: 1.05rem;
+  color: var(--c-espresso);
+  margin-bottom: 4px;
+}
+
+.menu-item__desc {
+  font-size: 0.8rem;
+  color: var(--c-muted);
+  line-height: 1.4;
+}
+
+.menu-item__price {
+  font-family: var(--ff-serif);
+  font-size: 1rem;
+  color: var(--c-gold);
+  white-space: nowrap;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.menu-cta {
+  text-align: center;
+  margin-top: var(--sp-3xl);
+}
+
+/* ══════════════════════════════════════════
+   FOTO-IMPRESSIE (Gallery)
+══════════════════════════════════════════ */
+.gallery {
+  background: var(--c-espresso);
+  padding-block: var(--sp-4xl);
+}
+
+.gallery .eyebrow { color: var(--c-gold-light); }
+.gallery h2 { color: var(--c-bg); }
+.gallery .section-header p { color: rgba(245,240,234,.55); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(3, 160px);
+  gap: var(--sp-sm);
+}
+
+.gallery-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  transition: var(--transition);
+}
+
+.gallery-item:hover { transform: scale(1.02); z-index: 1; }
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+.gallery-item:nth-child(1) { grid-column: 1 / 6; grid-row: 1 / 3; }
+.gallery-item:nth-child(2) { grid-column: 6 / 9; grid-row: 1 / 2; }
+.gallery-item:nth-child(3) { grid-column: 9 / 13; grid-row: 1 / 2; }
+.gallery-item:nth-child(4) { grid-column: 6 / 10; grid-row: 2 / 4; }
+.gallery-item:nth-child(5) { grid-column: 10 / 13; grid-row: 2 / 3; }
+.gallery-item:nth-child(6) { grid-column: 1 / 6; grid-row: 3 / 4; }
+.gallery-item:nth-child(7) { grid-column: 10 / 13; grid-row: 3 / 4; }
+
+/* Gradient placeholders for photos */
+.gallery-item:nth-child(1) { background: linear-gradient(145deg, #3D2518 0%, #6B3F2A 50%, #8B5E3C 100%); }
+.gallery-item:nth-child(2) { background: linear-gradient(145deg, #B8892A 0%, #8B6020 100%); }
+.gallery-item:nth-child(3) { background: linear-gradient(145deg, #5A3A22 0%, #2A1A0E 100%); }
+.gallery-item:nth-child(4) { background: linear-gradient(135deg, #2A1A0E 0%, #6B3F2A 60%, #B8892A 100%); }
+.gallery-item:nth-child(5) { background: linear-gradient(145deg, #8B5E3C 0%, #3D2518 100%); }
+.gallery-item:nth-child(6) { background: linear-gradient(90deg, #6B3F2A 0%, #D4AA60 100%); }
+.gallery-item:nth-child(7) { background: linear-gradient(145deg, #B8892A 0%, #5A3A22 100%); }
+
+/* Noise texture overlay on each */
+.gallery-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E") repeat;
+  background-size: 100px;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(42,26,14,.4);
+  display: flex;
+  align-items: flex-end;
+  padding: var(--sp-lg);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 2;
+}
+
+.gallery-label {
+  font-size: var(--fs-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245,240,234,.85);
+  font-weight: 500;
+}
+
+/* Gallery placeholder icons / content */
+.gallery-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.12;
+  z-index: 0;
+}
+
+.gallery-content svg { width: 48px; height: 48px; color: var(--c-bg); }
+
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+  .gallery-item { grid-column: auto !important; grid-row: auto !important; height: 160px; }
+}
+
+/* ══════════════════════════════════════════
+   REVIEWS
+══════════════════════════════════════════ */
+.reviews {
+  background: var(--c-surface);
+}
+
+.reviews-carousel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-lg);
+}
+
+.review-card {
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-xl);
+  transition: var(--transition);
+  position: relative;
+}
+
+.review-card::before {
+  content: '\201C';
+  position: absolute;
+  top: var(--sp-lg);
+  right: var(--sp-xl);
+  font-family: var(--ff-serif);
+  font-size: 5rem;
+  color: var(--c-gold);
+  opacity: 0.15;
+  line-height: 1;
+}
+
+.review-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.review-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: var(--sp-md);
+}
+
+.review-stars span {
+  color: var(--c-gold);
+  font-size: 0.9rem;
+}
+
+.review-text {
+  font-family: var(--ff-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--c-espresso);
+  margin-bottom: var(--sp-lg);
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+}
+
+.review-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--c-brown), var(--c-gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ff-serif);
+  font-size: 1rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.review-name { font-weight: 500; font-size: var(--fs-small); color: var(--c-espresso); }
+.review-meta { font-size: var(--fs-micro); color: var(--c-muted); letter-spacing: 0.08em; }
+
+.reviews__source {
+  text-align: center;
+  margin-top: var(--sp-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-sm);
+}
+
+.reviews__source span { font-size: var(--fs-small); color: var(--c-muted); }
+
+@media (max-width: 900px) { .reviews-carousel { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 580px) { .reviews-carousel { grid-template-columns: 1fr; } }
+
+/* ══════════════════════════════════════════
+   LOCATIE & OPENINGSTIJDEN
+══════════════════════════════════════════ */
+.locatie {
+  background: var(--c-bg-alt);
+}
+
+.locatie__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3xl);
+  align-items: start;
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hours-table tr {
+  border-bottom: 1px solid var(--c-border);
+}
+
+.hours-table tr:last-child { border-bottom: none; }
+
+.hours-table td {
+  padding: var(--sp-md) 0;
+  font-size: var(--fs-small);
+  color: var(--c-text-soft);
+}
+
+.hours-table td:first-child {
+  font-weight: 500;
+  color: var(--c-espresso);
+  letter-spacing: 0.04em;
+}
+
+.hours-table td:last-child { text-align: right; }
+
+.hours-table tr.today td { color: var(--c-gold); }
+.hours-table tr.today td:first-child {
+  color: var(--c-gold);
+  font-weight: 500;
+}
+
+.closed { color: var(--c-muted) !important; }
+
+.locatie-map-placeholder {
+  background: linear-gradient(145deg, #3D2518 0%, #2A1A0E 100%);
+  border-radius: var(--radius-lg);
+  height: 320px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-lg);
+  border: 1px solid var(--c-border);
+}
+
+.locatie-map-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(184,137,42,.15) 0%, transparent 70%);
+}
+
+.map-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--c-gold);
+  position: relative;
+  z-index: 1;
+}
+
+.map-address {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: rgba(245,240,234,.7);
+  font-size: var(--fs-small);
+  line-height: var(--lh-loose);
+}
+
+.locatie-info h3 { margin-bottom: var(--sp-xl); }
+
+.info-block {
+  margin-bottom: var(--sp-lg);
+  padding-bottom: var(--sp-lg);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.info-block:last-child { border-bottom: none; }
+
+.info-label {
+  font-size: var(--fs-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: var(--sp-xs);
+}
+
+.info-value {
+  font-size: var(--fs-body);
+  color: var(--c-text-soft);
+}
+
+.info-value a:hover { color: var(--c-gold); text-decoration: underline; }
+
+@media (max-width: 768px) {
+  .locatie__grid { grid-template-columns: 1fr; }
+}
+
+/* ══════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════ */
+.contact {
+  background: var(--c-surface);
+}
+
+.contact__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3xl);
+  align-items: center;
+}
+
+.contact__copy h2 { margin-bottom: var(--sp-lg); }
+.contact__copy p { margin-bottom: var(--sp-xl); }
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  padding: var(--sp-lg) var(--sp-xl);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+  color: var(--c-text-soft);
+}
+
+.contact-link:hover {
+  border-color: var(--c-gold);
+  box-shadow: var(--shadow-sm);
+  color: var(--c-espresso);
+  transform: translateX(4px);
+}
+
+.contact-link__icon {
+  width: 40px;
+  height: 40px;
+  background: var(--c-bg-alt);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--c-gold);
+  transition: var(--transition);
+}
+
+.contact-link:hover .contact-link__icon {
+  background: var(--c-gold);
+  color: #fff;
+}
+
+.contact-link__label { font-size: var(--fs-micro); letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-muted); }
+.contact-link__value { font-size: var(--fs-body); font-weight: 400; }
+
+.contact__ctas { margin-top: var(--sp-xl); }
+
+.socials {
+  display: flex;
+  gap: var(--sp-md);
+  margin-top: var(--sp-xl);
+}
+
+.social-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--c-bg-alt);
+  border: 1px solid var(--c-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-muted);
+  transition: var(--transition);
+}
+
+.social-btn:hover {
+  background: var(--c-espresso);
+  color: var(--c-bg);
+  border-color: var(--c-espresso);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .contact__inner { grid-template-columns: 1fr; }
+}
+
+/* ══════════════════════════════════════════
+   CTA BANNER
+══════════════════════════════════════════ */
+.cta-banner {
+  background: linear-gradient(135deg, #2A1A0E 0%, #6B3F2A 50%, #2A1A0E 100%);
+  padding-block: var(--sp-3xl);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(184,137,42,.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-banner h2 { color: var(--c-bg); margin-bottom: var(--sp-md); }
+.cta-banner p { color: rgba(245,240,234,.6); margin-bottom: var(--sp-xl); }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.footer {
+  background: var(--c-espresso);
+  padding-top: var(--sp-3xl);
+  padding-bottom: var(--sp-xl);
+}
+
+[data-theme="dark"] .footer { background: #0D0806; }
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--sp-2xl);
+  padding-bottom: var(--sp-2xl);
+  border-bottom: 1px solid rgba(245,240,234,.08);
+}
+
+.footer__brand .logo { display: block; margin-bottom: var(--sp-lg); }
+.footer__brand p {
+  font-size: var(--fs-small);
+  color: rgba(245,240,234,.45);
+  line-height: var(--lh-loose);
+  max-width: 260px;
+}
+
+.footer__col h4 {
+  font-family: var(--ff-sans);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-gold-light);
+  margin-bottom: var(--sp-lg);
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.footer__link {
+  font-size: var(--fs-small);
+  color: rgba(245,240,234,.5);
+  transition: color 0.3s;
+}
+
+.footer__link:hover { color: rgba(245,240,234,.9); }
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--sp-xl);
+  flex-wrap: wrap;
+  gap: var(--sp-md);
+}
+
+.footer__copy {
+  font-size: var(--fs-micro);
+  color: rgba(245,240,234,.3);
+  letter-spacing: 0.06em;
+}
+
+.footer__legal {
+  display: flex;
+  gap: var(--sp-lg);
+}
+
+.footer__legal a {
+  font-size: var(--fs-micro);
+  color: rgba(245,240,234,.3);
+  transition: color 0.3s;
+}
+
+.footer__legal a:hover { color: rgba(245,240,234,.7); }
+
+@media (max-width: 900px) {
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 520px) {
+  .footer__grid { grid-template-columns: 1fr; }
+  .footer__bottom { flex-direction: column; text-align: center; }
+}
+
+/* ══════════════════════════════════════════
+   BACK TO TOP
+══════════════════════════════════════════ */
+.back-to-top {
+  position: fixed;
+  bottom: var(--sp-xl);
+  right: var(--sp-xl);
+  z-index: 90;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--c-espresso);
+  color: var(--c-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  border: 1.5px solid var(--c-gold);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--c-brown);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.23,1,0.32,1), transform 0.7s cubic-bezier(0.23,1,0.32,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* ══════════════════════════════════════════
+   HORIZONTAL RULE DECORATIVE
+══════════════════════════════════════════ */
+.hr-deco {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  margin: var(--sp-xl) auto;
+  max-width: 200px;
+}
+
+.hr-deco::before,
+.hr-deco::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--c-border);
+}
+
+.hr-deco__gem {
+  width: 6px;
+  height: 6px;
+  background: var(--c-gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header class="header" id="header" role="banner">
+  <div class="header__inner">
+    <a href="#top" class="logo" aria-label="KoffieM – terug naar boven">KoffieM<span>·</span></a>
+
+    <nav class="nav" role="navigation" aria-label="Hoofdnavigatie">
+      <a class="nav__link" href="#over">Over ons</a>
+      <a class="nav__link" href="#menu">Menu</a>
+      <a class="nav__link" href="#locatie">Locatie</a>
+      <a class="nav__link" href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Schakel donker thema in of uit"
+        title="Licht / Donker thema"
+      >
+        <span class="theme-toggle__knob">☀</span>
+      </button>
+
+      <!-- TODO: vervang telefoonnummer -->
+      <a class="btn btn--ghost" href="tel:+31XXXXXXXXX" style="font-size:0.68rem;padding:10px 20px;" aria-label="Bel KoffieM">Bel ons</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Menu openen" aria-expanded="false" aria-controls="mobileNav">
+      <span class="nav-toggle__line"></span>
+      <span class="nav-toggle__line"></span>
+      <span class="nav-toggle__line"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobiele navigatie" role="navigation">
+  <ul class="mobile-nav__links">
+    <li><a class="mobile-nav__link" href="#over">Over ons</a></li>
+    <li><a class="mobile-nav__link" href="#menu">Menu</a></li>
+    <li><a class="mobile-nav__link" href="#gallery">Sfeer</a></li>
+    <li><a class="mobile-nav__link" href="#locatie">Locatie & Tijden</a></li>
+    <li><a class="mobile-nav__link" href="#contact">Contact</a></li>
+  </ul>
+  <div class="btn-group">
+    <!-- TODO: vervang telefoonnummer -->
+    <a class="btn btn--primary" href="tel:+31XXXXXXXXX">Bel ons</a>
+    <a class="btn btn--outline" href="https://maps.app.goo.gl/koffiemeindhoven" target="_blank" rel="noopener">Route</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero" id="top" aria-label="Hero – introductie">
+  <div class="hero__bg" role="presentation" aria-hidden="true"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--3" aria-hidden="true"></div>
+
+  <div class="hero__content">
+    <span class="hero__pretitle">Specialiteitenkoffie · Eindhoven</span>
+    <h1 class="hero__title">Elke kop koffie<br><em>een moment van rust</em></h1>
+    <p class="hero__subtitle">Vakmanschap in elke shot · Van bean to cup · Hartelijk welkom</p>
+    <div class="btn-group hero__ctas" style="justify-content:center">
+      <a class="btn btn--gold" href="#menu">Bekijk ons menu</a>
+      <a class="btn btn--ghost" href="#locatie">Plan je bezoek</a>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <div class="hero__scroll-line"></div>
+    <span class="hero__scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     OVER KOFFIEM
+══════════════════════════════════════════ -->
+<section class="over" id="over" aria-labelledby="over-heading">
+  <div class="container">
+    <div class="over__grid">
+
+      <div class="over__visual" aria-hidden="true">
+        <div class="over__img over__img--main">
+          <span class="over__img-label">KoffieM · Eindhoven</span>
+        </div>
+        <div class="over__img over__img--accent">
+          <div class="bean-decor">
+            <!-- Coffee bean SVG -->
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="40" cy="40" rx="28" ry="18" fill="rgba(42,26,14,.5)" transform="rotate(-20 40 40)"/>
+              <path d="M40 22 Q55 40 40 58 Q25 40 40 22Z" fill="rgba(42,26,14,.3)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="over__body">
+        <span class="eyebrow reveal">Ons verhaal</span>
+        <h2 id="over-heading" class="reveal reveal-delay-1">Koffie als<br><em>ambacht</em></h2>
+        <div class="divider reveal reveal-delay-2"></div>
+        <p class="reveal reveal-delay-2">
+          Bij KoffieM geloven we dat een geweldige kop koffie begint bij aandacht — voor de herkomst van de boon, 
+          de precisie van het malen en de rust van het moment. In ons café in Eindhoven nemen we de tijd om dat voor jou tot leven te brengen.
+        </p>
+        <p class="reveal reveal-delay-3">
+          Van een strak gezette espresso tot een delicate pour-over: alles wordt met zorg bereid door onze barista's. 
+          Daarbij serveren we versgebakken pastries, lichte lunches en warme matcha voor wie eens iets anders wil.
+        </p>
+        <div class="btn-group reveal reveal-delay-4">
+          <a class="btn btn--primary" href="#menu">Ons aanbod</a>
+          <a class="btn btn--outline" href="#contact">Reserveren</a>
+        </div>
+        <div class="over__stats reveal reveal-delay-5">
+          <div>
+            <div class="stat__number">100%</div>
+            <div class="stat__label">Specialty grade</div>
+          </div>
+          <div>
+            <div class="stat__number">3+</div>
+            <div class="stat__label">Jaar in Eindhoven</div>
+          </div>
+          <div>
+            <div class="stat__number">4.8 ★</div>
+            <div class="stat__label">Google rating</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     HOOGTEPUNTEN (USPs)
+══════════════════════════════════════════ -->
+<section class="usps" id="usps" aria-labelledby="usps-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow reveal">Waarom KoffieM</span>
+      <h2 id="usps-heading" class="reveal reveal-delay-1">Premium van begin tot eind</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="usp-grid">
+      <article class="usp-card reveal reveal-delay-1">
+        <div class="usp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="30" r="14" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M24 16 C24 16 32 20 32 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M24 8 L24 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M18 10 L20 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="24" cy="30" rx="6" ry="6" fill="currentColor" opacity="0.2"/>
+          </svg>
+        </div>
+        <h3>Specialty koffie</h3>
+        <p>We werken uitsluitend met specialty-grade koffiebonen van zorgvuldig geselecteerde herkomsten wereldwijd. Geen compromissen op kwaliteit.</p>
+      </article>
+
+      <article class="usp-card reveal reveal-delay-2">
+        <div class="usp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 36 L8 20 Q8 16 12 16 L36 16 Q40 16 40 20 L40 36 Q40 40 36 40 L12 40 Q8 40 8 36Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 16 L16 12 Q16 8 24 8 Q32 8 32 12 L32 16" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 26 L22 32 L32 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Vakkundige barista's</h3>
+        <p>Ons team is opgeleid in de fijnste koffietechnieken. Van espresso-extractie tot latte art — elk kopje is een uiting van vakmanschap.</p>
+      </article>
+
+      <article class="usp-card reveal reveal-delay-3">
+        <div class="usp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 10 L28 18 L38 19.5 L31 26.5 L32.5 37 L24 32.5 L15.5 37 L17 26.5 L10 19.5 L20 18 Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Rustvolle ambiance</h3>
+        <p>KoffieM is ontworpen als toevluchtsoord. Warme tinten, zacht licht en aandacht voor detail maken van elk bezoek een moment van echte rust.</p>
+      </article>
+
+      <article class="usp-card reveal reveal-delay-1">
+        <div class="usp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="14" width="28" height="22" rx="3" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 20 L32 20 M16 26 L26 26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M24 36 L24 40 M18 40 L30 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Dagelijks vers gebakken</h3>
+        <p>Onze croissants, cakes en pastries worden elke ochtend vers bereid. Puur, seizoensgebonden en gemaakt om te genieten.</p>
+      </article>
+
+      <article class="usp-card reveal reveal-delay-2">
+        <div class="usp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 8 C30 8 40 14 40 24 C40 34 32 40 24 40 C16 40 8 34 8 24 C8 14 18 8 24 8Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M24 16 L24 24 L30 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Take-away & stay</h3>
+        <p>Of je nu snel een koffie meeneemt of een middag wilt doorwerken — bij KoffieM ben je altijd welkom. Gratis wifi, comfortabele stoelen.</p>
+      </article>
+
+      <article class="usp-card reveal reveal-delay-3">
+        <div class="usp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 12 C30 12 36 18 36 24 C36 30 24 44 24 44 C24 44 12 30 12 24 C12 18 18 12 24 12Z" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="24" cy="24" r="5" fill="currentColor" opacity="0.25"/>
+          </svg>
+        </div>
+        <h3>Hart van Eindhoven</h3>
+        <p>Centraal gelegen in de stad, makkelijk te bereiken en een vaste plek in de harten van Eindhovenaren. Jouw nieuwe stamcafé.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     MENU / AANBOD
+══════════════════════════════════════════ -->
+<section class="menu" id="menu" aria-labelledby="menu-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow reveal">Ons aanbod</span>
+      <h2 id="menu-heading" class="reveal reveal-delay-1">Alles wat je <em>nodig hebt</em></h2>
+      <div class="divider"></div>
+      <p class="reveal reveal-delay-2">Van de eerste espresso van de ochtend tot een lichte lunch — we hebben voor elk moment iets lekkers.</p>
+    </div>
+
+    <div class="menu-tabs" role="tablist" aria-label="Menu categorieën">
+      <button class="menu-tab active" role="tab" aria-selected="true" aria-controls="panel-espresso" data-panel="espresso">Espresso</button>
+      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-filter" data-panel="filter">Filter & Specialty</button>
+      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-alternatives" data-panel="alternatives">Plant-based</button>
+      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-food" data-panel="food">Eten</button>
+      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-lunch" data-panel="lunch">Lunch</button>
+    </div>
+
+    <!-- Espresso -->
+    <div class="menu-panel active" id="panel-espresso" role="tabpanel">
+      <div class="menu-grid">
+        <div class="menu-item reveal">
+          <div>
+            <div class="menu-item__name">Espresso</div>
+            <div class="menu-item__desc">Dubbele extractie, balans van zoetheid en body</div>
+          </div>
+          <div class="menu-item__price">€ 2,50</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-1">
+          <div>
+            <div class="menu-item__name">Americano</div>
+            <div class="menu-item__desc">Espresso aangevuld met heet water, licht en helder</div>
+          </div>
+          <div class="menu-item__price">€ 3,00</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-2">
+          <div>
+            <div class="menu-item__name">Cortado</div>
+            <div class="menu-item__desc">Espresso met een gelijke hoeveelheid gestoomde melk</div>
+          </div>
+          <div class="menu-item__price">€ 3,50</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-3">
+          <div>
+            <div class="menu-item__name">Cappuccino</div>
+            <div class="menu-item__desc">Klassiek, luchtig en romig — met een vleugje kaneel</div>
+          </div>
+          <div class="menu-item__price">€ 3,80</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-4">
+          <div>
+            <div class="menu-item__name">Flat White</div>
+            <div class="menu-item__desc">Dubbele ristretto, fluweelzachte melk, strak en intens</div>
+          </div>
+          <div class="menu-item__price">€ 3,80</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-5">
+          <div>
+            <div class="menu-item__name">Latte Macchiato</div>
+            <div class="menu-item__desc">Volle melk, espresso, een glas ambiance</div>
+          </div>
+          <div class="menu-item__price">€ 4,20</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter & Specialty -->
+    <div class="menu-panel" id="panel-filter" role="tabpanel">
+      <div class="menu-grid">
+        <div class="menu-item reveal">
+          <div>
+            <div class="menu-item__name">Pour-over (V60)</div>
+            <div class="menu-item__desc">Handgezette filter van de dagboon, helder en aromatisch</div>
+          </div>
+          <div class="menu-item__price">€ 4,50</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-1">
+          <div>
+            <div class="menu-item__name">Aeropress</div>
+            <div class="menu-item__desc">Intens, vol en verrassend — vraag naar de dagboon</div>
+          </div>
+          <div class="menu-item__price">€ 4,00</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-2">
+          <div>
+            <div class="menu-item__name">Cold Brew</div>
+            <div class="menu-item__desc">18 uur koud getrokken, verfrissend en zijdezacht</div>
+          </div>
+          <div class="menu-item__price">€ 4,50</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-3">
+          <div>
+            <div class="menu-item__name">Batch Brew</div>
+            <div class="menu-item__desc">Altijd vers, altijd klaar — van de filterkan van de dag</div>
+          </div>
+          <div class="menu-item__price">€ 3,00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plant-based -->
+    <div class="menu-panel" id="panel-alternatives" role="tabpanel">
+      <div class="menu-grid">
+        <div class="menu-item reveal">
+          <div>
+            <div class="menu-item__name">Matcha Latte</div>
+            <div class="menu-item__desc">Ceremoniele grade matcha, havermelk, licht gezoet</div>
+          </div>
+          <div class="menu-item__price">€ 4,50</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-1">
+          <div>
+            <div class="menu-item__name">Chai Latte</div>
+            <div class="menu-item__desc">Huisbereide chai-kruiden, gestoomd met havermelk</div>
+          </div>
+          <div class="menu-item__price">€ 4,00</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-2">
+          <div>
+            <div class="menu-item__name">Golden Milk</div>
+            <div class="menu-item__desc">Kurkuma, gember, kaneel en kokosmelk — verwarmend</div>
+          </div>
+          <div class="menu-item__price">€ 4,00</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-3">
+          <div>
+            <div class="menu-item__name">Oat Flat White</div>
+            <div class="menu-item__desc">Ristretto met onze favoriete havermelk — fluweelzacht</div>
+          </div>
+          <div class="menu-item__price">€ 4,20</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eten -->
+    <div class="menu-panel" id="panel-food" role="tabpanel">
+      <div class="menu-grid">
+        <div class="menu-item reveal">
+          <div>
+            <div class="menu-item__name">Croissant (puur)</div>
+            <div class="menu-item__desc">Boterbloederdeeg, dagelijks vers gebakken</div>
+          </div>
+          <div class="menu-item__price">€ 3,00</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-1">
+          <div>
+            <div class="menu-item__name">Pain au Chocolat</div>
+            <div class="menu-item__desc">Donkere chocolade ingebakken in flinterdun deeg</div>
+          </div>
+          <div class="menu-item__price">€ 3,50</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-2">
+          <div>
+            <div class="menu-item__name">Banana Bread</div>
+            <div class="menu-item__desc">Huisgemaakte plak met walnoot en een snufje kardemom</div>
+          </div>
+          <div class="menu-item__price">€ 3,50</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-3">
+          <div>
+            <div class="menu-item__name">Cake van de dag</div>
+            <div class="menu-item__desc">Seizoensgebonden, vraag onze barista naar de keuze van vandaag</div>
+          </div>
+          <div class="menu-item__price">€ 4,00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lunch -->
+    <div class="menu-panel" id="panel-lunch" role="tabpanel">
+      <div class="menu-grid">
+        <div class="menu-item reveal">
+          <div>
+            <div class="menu-item__name">Avocado Toast</div>
+            <div class="menu-item__desc">Desembrood, verse avocado, poached egg, chilivlokken</div>
+          </div>
+          <div class="menu-item__price">€ 9,50</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-1">
+          <div>
+            <div class="menu-item__name">Granola Bowl</div>
+            <div class="menu-item__desc">Huisgemaakte granola, Griekse yoghurt, seizoensfruit</div>
+          </div>
+          <div class="menu-item__price">€ 8,00</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-2">
+          <div>
+            <div class="menu-item__name">Broodje van de dag</div>
+            <div class="menu-item__desc">Artisanaal brood, verse ingrediënten — vraag naar de vulling</div>
+          </div>
+          <div class="menu-item__price">€ 8,50</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-3">
+          <div>
+            <div class="menu-item__name">Soep van de dag</div>
+            <div class="menu-item__desc">Vers bereid, seizoensgebonden, met een stukje brood</div>
+          </div>
+          <div class="menu-item__price">€ 7,50</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-cta reveal">
+      <p style="margin-bottom:var(--sp-lg);color:var(--c-muted);font-size:var(--fs-small);">
+        <!-- TODO: Vervang door link naar volledig PDF-menu of externe menu-pagina -->
+        Wil je het volledige menu bekijken?
+      </p>
+      <a class="btn btn--primary" href="#contact" aria-label="Neem contact op voor het volledige menu">Neem contact op</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOTO-IMPRESSIE
+══════════════════════════════════════════ -->
+<section class="gallery" id="gallery" aria-labelledby="gallery-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Sfeer & beleving</span>
+      <h2 id="gallery-heading">Welkom bij <em>KoffieM</em></h2>
+      <div class="divider" style="background:rgba(212,170,96,.4)"></div>
+    </div>
+
+    <div class="gallery-grid" role="list" aria-label="Foto-impressie van KoffieM">
+      <div class="gallery-item reveal" role="listitem">
+        <div class="gallery-content" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="28" r="12" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M20 20 Q24 8 28 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="gallery-overlay">
+          <span class="gallery-label">Espresso</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1" role="listitem">
+        <div class="gallery-overlay"><span class="gallery-label">Barista</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2" role="listitem">
+        <div class="gallery-overlay"><span class="gallery-label">Interieur</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-3" role="listitem">
+        <div class="gallery-overlay"><span class="gallery-label">Pour-over</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-4" role="listitem">
+        <div class="gallery-overlay"><span class="gallery-label">Pastries</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1" role="listitem">
+        <div class="gallery-overlay"><span class="gallery-label">Sfeer</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2" role="listitem">
+        <div class="gallery-overlay"><span class="gallery-label">To-go</span></div>
+      </div>
+    </div>
+    <!-- TODO: Vervang placeholder-items door echte foto's met <img src="..." alt="..."> elementen -->
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     REVIEWS
+══════════════════════════════════════════ -->
+<section class="reviews" id="reviews" aria-labelledby="reviews-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow reveal">Wat anderen zeggen</span>
+      <h2 id="reviews-heading" class="reveal reveal-delay-1">Onze gasten over <em>KoffieM</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="reviews-carousel">
+      <article class="review-card reveal reveal-delay-1">
+        <div class="review-stars" aria-label="5 van 5 sterren">
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <blockquote class="review-text">
+          "De beste flat white die ik ooit in Eindhoven heb gedronken. Het interieur is zo mooi en rustig — ik kom hier elke ochtend op weg naar werk."
+        </blockquote>
+        <div class="review-author">
+          <div class="review-avatar" aria-hidden="true">S</div>
+          <div>
+            <div class="review-name">Sanne V.</div>
+            <div class="review-meta">Google Reviews · 3 weken geleden</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card reveal reveal-delay-2">
+        <div class="review-stars" aria-label="5 van 5 sterren">
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <blockquote class="review-text">
+          "Eindelijk een plek in Eindhoven die specialty koffie serieus neemt. De pour-over was subliem en de croissant vers en boterig. Top!"
+        </blockquote>
+        <div class="review-author">
+          <div class="review-avatar" aria-hidden="true">T</div>
+          <div>
+            <div class="review-name">Thomas R.</div>
+            <div class="review-meta">Google Reviews · 1 maand geleden</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card reveal reveal-delay-3">
+        <div class="review-stars" aria-label="5 van 5 sterren">
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <blockquote class="review-text">
+          "Warm ontvangen, heerlijke matcha latte en een heel ontspannen sfeer. Precies wat je nodig hebt om even bij te komen midden in de week."
+        </blockquote>
+        <div class="review-author">
+          <div class="review-avatar" aria-hidden="true">L</div>
+          <div>
+            <div class="review-name">Lisa M.</div>
+            <div class="review-meta">Google Reviews · 2 maanden geleden</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card reveal reveal-delay-1">
+        <div class="review-stars" aria-label="5 van 5 sterren">
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <blockquote class="review-text">
+          "De barista nam de tijd om mijn koffie uit te leggen en het verschil met gewone koffie toe te lichten. Zo fijn als iemand echt van hun vak houdt."
+        </blockquote>
+        <div class="review-author">
+          <div class="review-avatar" aria-hidden="true">M</div>
+          <div>
+            <div class="review-name">Martijn B.</div>
+            <div class="review-meta">Google Reviews · 2 maanden geleden</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card reveal reveal-delay-2">
+        <div class="review-stars" aria-label="4 van 5 sterren">
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <blockquote class="review-text">
+          "Mooie ruimte, fijne muziek op de achtergrond en een heel goede espresso. Ik werkte hier een hele ochtend door zonder dat ik weg wilde."
+        </blockquote>
+        <div class="review-author">
+          <div class="review-avatar" aria-hidden="true">A</div>
+          <div>
+            <div class="review-name">Anke S.</div>
+            <div class="review-meta">Google Reviews · 3 maanden geleden</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card reveal reveal-delay-3">
+        <div class="review-stars" aria-label="5 van 5 sterren">
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <blockquote class="review-text">
+          "Het broodje van de dag was fantastisch. Goede koffie, vriendelijk personeel en een interieur dat je meteen ontspannen maakt. Aanrader!"
+        </blockquote>
+        <div class="review-author">
+          <div class="review-avatar" aria-hidden="true">R</div>
+          <div>
+            <div class="review-name">Robin C.</div>
+            <div class="review-meta">Google Reviews · 3 maanden geleden</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="reviews__source reveal" style="margin-top:var(--sp-2xl)">
+      <span>Lees alle reviews op</span>
+      <a
+        href="https://www.google.com/maps/place/KoffieM/@51.4431594,5.4088274,17z"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--outline"
+        style="padding:8px 20px;font-size:0.7rem;"
+        aria-label="Bekijk alle Google Reviews van KoffieM"
+      >Google Maps ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CTA BANNER
+══════════════════════════════════════════ -->
+<div class="cta-banner" role="region" aria-label="Call to action – bezoek ons">
+  <div class="container--narrow">
+    <span class="eyebrow" style="color:var(--c-gold-light)">Kom langs</span>
+    <h2 class="reveal">Proef het zelf in <em>Eindhoven</em></h2>
+    <p class="reveal reveal-delay-1">Geen reservering nodig — loop gewoon binnen. We verwelkomen je graag.</p>
+    <div class="btn-group reveal reveal-delay-2" style="justify-content:center">
+      <!-- TODO: vervang telefoonnummer -->
+      <a class="btn btn--gold" href="tel:+31XXXXXXXXX" aria-label="Bel KoffieM">Bel ons</a>
+      <a class="btn btn--ghost" href="https://www.google.com/maps/place/KoffieM/@51.4431594,5.4088274,17z" target="_blank" rel="noopener noreferrer" aria-label="Open KoffieM in Google Maps">Route →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     LOCATIE & OPENINGSTIJDEN
+══════════════════════════════════════════ -->
+<section class="locatie" id="locatie" aria-labelledby="locatie-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow reveal">Vind ons</span>
+      <h2 id="locatie-heading" class="reveal reveal-delay-1">Locatie & <em>openingstijden</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="locatie__grid">
+      <div class="locatie-info reveal">
+        <h3>Wanneer ben je welkom?</h3>
+
+        <!-- TODO: Controleer en vervang openingstijden -->
+        <table class="hours-table" aria-label="Openingstijden KoffieM">
+          <tbody>
+            <tr>
+              <td>Maandag</td>
+              <td>08:00 – 18:00</td>
+            </tr>
+            <tr>
+              <td>Dinsdag</td>
+              <td>08:00 – 18:00</td>
+            </tr>
+            <tr class="today" id="todayRow">
+              <td>Woensdag</td>
+              <td>08:00 – 18:00</td>
+            </tr>
+            <tr>
+              <td>Donderdag</td>
+              <td>08:00 – 18:00</td>
+            </tr>
+            <tr>
+              <td>Vrijdag</td>
+              <td>08:00 – 19:00</td>
+            </tr>
+            <tr>
+              <td>Zaterdag</td>
+              <td>09:00 – 18:00</td>
+            </tr>
+            <tr>
+              <td>Zondag</td>
+              <!-- TODO: Controleer zondagopeningstijden -->
+              <td class="closed">Gesloten</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top:var(--sp-md);font-size:var(--fs-micro);color:var(--c-muted);letter-spacing:.06em;">
+          <!-- TODO: Controleer feestdagen -->
+          ✦ Afwijkende tijden op feestdagen — check Google Maps voor actuele info
+        </p>
+
+        <div class="btn-group" style="margin-top:var(--sp-xl)">
+          <a
+            class="btn btn--primary"
+            href="https://www.google.com/maps/place/KoffieM/@51.4431594,5.4088274,17z"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open KoffieM in Google Maps voor route"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+            Open in Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="locatie-map-placeholder" role="img" aria-label="Kaartweergave van de locatie van KoffieM in Eindhoven">
+          <svg class="map-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 6C17.37 6 12 11.37 12 18C12 27.75 24 42 24 42C24 42 36 27.75 36 18C36 11.37 30.63 6 24 6ZM24 23C21.24 23 19 20.76 19 18C19 15.24 21.24 13 24 13C26.76 13 29 15.24 29 18C29 20.76 26.76 23 24 23Z" fill="currentColor"/>
+          </svg>
+          <div class="map-address">
+            <!-- TODO: Vervang door volledig adres -->
+            <strong style="color:rgba(245,240,234,.9);display:block;margin-bottom:4px;">KoffieM</strong>
+            [Straat &amp; huisnummer]<br>
+            Eindhoven, Nederland
+          </div>
+        </div>
+
+        <div style="margin-top:var(--sp-xl)">
+          <div class="info-block">
+            <div class="info-label">Adres</div>
+            <!-- TODO: Vervang door volledig adres -->
+            <div class="info-value">[Straatnaam huisnummer], Eindhoven</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">Telefoon</div>
+            <!-- TODO: Vervang telefoonnummer -->
+            <div class="info-value"><a href="tel:+31XXXXXXXXX">+31 (0)X XXX XXXX</a></div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">E-mail</div>
+            <!-- TODO: Vervang e-mailadres -->
+            <div class="info-value"><a href="mailto:info@koffiemeindhoven.nl">info@koffiemeindhoven.nl</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════ -->
+<section class="contact" id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact__inner">
+
+      <div class="contact__copy reveal">
+        <span class="eyebrow">Laten we praten</span>
+        <h2 id="contact-heading">Neem <em>contact</em> op</h2>
+        <div class="divider" style="margin:var(--sp-lg) 0"></div>
+        <p>Heb je een vraag over ons menu, wil je een groep reserveren of gewoon even hallo zeggen? We horen graag van je.</p>
+        <div class="contact__ctas btn-group">
+          <!-- TODO: Vervang telefoonnummer -->
+          <a class="btn btn--primary" href="tel:+31XXXXXXXXX" aria-label="Bel KoffieM">Bel ons</a>
+          <!-- TODO: Vervang e-mailadres -->
+          <a class="btn btn--outline" href="mailto:info@koffiemeindhoven.nl" aria-label="Mail KoffieM">Stuur e-mail</a>
+        </div>
+        <div class="socials" aria-label="Sociale media van KoffieM">
+          <!-- TODO: Vervang door echte social media links -->
+          <a class="social-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="KoffieM op Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="social-btn" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="KoffieM op Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a class="social-btn" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="KoffieM op TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-links reveal reveal-delay-2">
+        <a class="contact-link" href="tel:+31XXXXXXXXX" aria-label="Bel ons">
+          <div class="contact-link__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.15 9.2a19.79 19.79 0 01-3.07-8.67A2 2 0 012.06 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-link__label">Telefoon</div>
+            <!-- TODO: Vervang telefoonnummer -->
+            <div class="contact-link__value">+31 (0)X XXX XXXX</div>
+          </div>
+        </a>
+
+        <a class="contact-link" href="mailto:info@koffiemeindhoven.nl" aria-label="Stuur ons een e-mail">
+          <div class="contact-link__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-link__label">E-mail</div>
+            <!-- TODO: Vervang e-mailadres -->
+            <div class="contact-link__value">info@koffiemeindhoven.nl</div>
+          </div>
+        </a>
+
+        <a class="contact-link" href="https://www.google.com/maps/place/KoffieM/@51.4431594,5.4088274,17z" target="_blank" rel="noopener noreferrer" aria-label="Bekijk KoffieM op Google Maps">
+          <div class="contact-link__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          </div>
+          <div>
+            <div class="contact-link__label">Locatie</div>
+            <div class="contact-link__value">Bekijk op Google Maps</div>
+          </div>
+        </a>
+
+        <a class="contact-link" href="https://www.google.com/maps/place/KoffieM/@51.4431594,5.4088274,17z" target="_blank" rel="noopener noreferrer" aria-label="Plan een route naar KoffieM">
+          <div class="contact-link__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="contact-link__label">Route plannen</div>
+            <div class="contact-link__value">Open Google Maps</div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="#top" class="logo" style="font-size:1.6rem;color:rgba(245,240,234,.85)" aria-label="KoffieM – terug naar boven">KoffieM<span style="color:var(--c-gold-light)">·</span></a>
+        <p>Premium specialiteitenkoffie in het hart van Eindhoven. Elke dag zorgvuldig bereid, met aandacht voor kwaliteit en ambiance.</p>
+        <div class="socials" style="margin-top:var(--sp-lg)" aria-label="Sociale media">
+          <!-- TODO: Vervang door echte links -->
+          <a class="social-btn" href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+          <a class="social-btn" href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Navigatie</h4>
+        <ul class="footer__links" role="list">
+          <li><a class="footer__link" href="#over">Over ons</a></li>
+          <li><a class="footer__link" href="#menu">Menu</a></li>
+          <li><a class="footer__link" href="#gallery">Sfeer</a></li>
+          <li><a class="footer__link" href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Bezoek ons</h4>
+        <ul class="footer__links" role="list">
+          <li><a class="footer__link" href="#locatie">Openingstijden</a></li>
+          <li><a class="footer__link" href="https://www.google.com/maps/place/KoffieM/@51.4431594,5.4088274,17z" target="_blank" rel="noopener">Route</a></li>
+          <li><a class="footer__link" href="#contact">Contact</a></li>
+          <!-- TODO: Voeg reserveringslink toe als van toepassing -->
+          <li><a class="footer__link" href="#contact">Reserveren</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul class="footer__links" role="list">
+          <!-- TODO: Vervang adres, telefoon en e-mail -->
+          <li><span class="footer__link">[Adres], Eindhoven</span></li>
+          <li><a class="footer__link" href="tel:+31XXXXXXXXX">+31 (0)X XXX XXXX</a></li>
+          <li><a class="footer__link" href="mailto:info@koffiemeindhoven.nl">info@koffiemeindhoven.nl</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 KoffieM Eindhoven · Alle rechten voorbehouden</p>
+      <nav class="footer__legal" aria-label="Juridische links">
+        <!-- TODO: Voeg links toe naar privacybeleid en algemene voorwaarden -->
+        <a href="#">Privacybeleid</a>
+        <a href="#">Algemene voorwaarden</a>
+        <a href="#">Cookie-instellingen</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" aria-label="Terug naar boven">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── DOM refs ── */
+  const header      = document.getElementById('header');
+  const navToggle   = document.getElementById('navToggle');
+  const mobileNav   = document.getElementById('mobileNav');
+  const themeToggle = document.getElementById('themeToggle');
+  const themeKnob   = themeToggle.querySelector('.theme-toggle__knob');
+  const backToTop   = document.getElementById('backToTop');
+
+  /* ── Scroll: header & back-to-top ── */
+  function onScroll () {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 60);
+    backToTop.classList.toggle('visible', y > 500);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ── Mobile nav ── */
+  navToggle.addEventListener('click', function () {
+    const open = mobileNav.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  // Close on link click
+  mobileNav.querySelectorAll('.mobile-nav__link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      mobileNav.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ── Theme toggle ── */
+  let isDark = false;
+  const savedTheme = localStorage.getItem('koffiem-theme');
+  if (savedTheme === 'dark') { enableDark(); }
+
+  themeToggle.addEventListener('click', function () {
+    isDark ? disableDark() : enableDark();
+  });
+
+  function enableDark () {
+    isDark = true;
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeKnob.textContent = '☾';
+    localStorage.setItem('koffiem-theme', 'dark');
+  }
+
+  function disableDark () {
+    isDark = false;
+    document.documentElement.removeAttribute('data-theme');
+    themeKnob.textContent = '☀';
+    localStorage.setItem('koffiem-theme', 'light');
+  }
+
+  /* ── Back to top ── */
+  backToTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ── Menu tabs ── */
+  const tabs   = document.querySelectorAll('.menu-tab');
+  const panels = document.querySelectorAll('.menu-panel');
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      const target = tab.dataset.panel;
+      tabs.forEach(function (t) {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      panels.forEach(function (p) { p.classList.remove('active'); });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      const panel = document.getElementById('panel-' + target);
+      if (panel) panel.classList.add('active');
+    });
+  });
+
+  /* ── Scroll reveal ── */
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      observer.observe(el);
+    });
+  } else {
+    // Fallback: just show everything
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      el.classList.add('visible');
+    });
+  }
+
+  /* ── Highlight today's opening hours ── */
+  const days = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'];
+  const todayName = days[new Date().getDay()];
+  const rows = document.querySelectorAll('.hours-table tr');
+  rows.forEach(function (row) {
+    row.classList.remove('today');
+    const cell = row.querySelector('td');
+    if (cell && cell.textContent.trim() === todayName) {
+      row.classList.add('today');
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>
